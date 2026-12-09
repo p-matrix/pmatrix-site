@@ -160,13 +160,6 @@
       max-width: 850px;
       animation: rise .9s .35s both cubic-bezier(.2,.8,.25,1);
     }
-    .corner {
-      position: absolute; width: 27px; height: 27px; opacity: .38; pointer-events: none;
-    }
-    .corner.tl { top: clamp(23px, 3.3vw, 44px); left: clamp(23px, 3.3vw, 44px); border-left: 1px solid #7c96b1; border-top: 1px solid #7c96b1; }
-    .corner.tr { top: clamp(23px, 3.3vw, 44px); right: clamp(23px, 3.3vw, 44px); border-right: 1px solid #7c96b1; border-top: 1px solid #7c96b1; }
-    .corner.bl { bottom: clamp(23px, 3.3vw, 44px); left: clamp(23px, 3.3vw, 44px); border-left: 1px solid #7c96b1; border-bottom: 1px solid #7c96b1; }
-    .corner.br { bottom: clamp(23px, 3.3vw, 44px); right: clamp(23px, 3.3vw, 44px); border-right: 1px solid #7c96b1; border-bottom: 1px solid #7c96b1; }
     /* Identity line above the wordmark. */
     .eyebrow {
       margin: 0 0 clamp(16px, 2.4vh, 24px);
@@ -320,15 +313,40 @@
     .g-halo-strong { fill: rgba(129, 200, 245, .12); animation: pulse 4.5s ease-in-out infinite; }
     .g-pulse.later { animation-delay: -1.6s; }
     .g-pulse.latest { animation-delay: -3.2s; }
+    /* Brand motto right under the wordmark. */
+    .motto {
+      margin: clamp(14px, 2vh, 20px) 0 0;
+      font-size: clamp(.92rem, 1.25vw, 1.1rem);
+      font-weight: 420;
+      letter-spacing: .26em;
+      padding-left: .26em;
+      color: #c4eaff;
+      text-shadow: 0 0 22px rgba(115, 194, 253, .28);
+      animation: rise .9s .2s both cubic-bezier(.2,.8,.25,1);
+    }
+
     .site-footer {
-      padding: 28px 24px 36px;
-      text-align: center;
-      color: #6f7a8a;
-      font-size: .82rem;
-      letter-spacing: .04em;
+      padding: 26px 24px 32px;
+      color: #7b8797;
+      font-size: .84rem;
+      letter-spacing: .02em;
       border-top: 1px solid rgba(181, 203, 231, .08);
       background: #080b10;
     }
+    .foot-inner {
+      width: min(100%, 1080px); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
+    }
+    .foot-group { margin: 0; display: flex; align-items: center; gap: 22px; }
+    .site-footer a {
+      color: #9aa4b4; text-decoration: none;
+      display: inline-flex; align-items: center; gap: .45em;
+      transition: color .2s ease;
+    }
+    .site-footer a:hover { color: #e3e9f2; }
+    .site-footer a:focus-visible { outline: 2px solid #c4eaff; outline-offset: 3px; border-radius: 3px; }
+    .site-footer svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .site-footer svg .fill { fill: currentColor; stroke: none; }
     @keyframes rise { from { opacity: 0; transform: translateY(21px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
     @keyframes appear { from {opacity:0;} to {opacity:1;} }
     @keyframes gentle-turn { from {transform:rotate(0)} to {transform:rotate(360deg)} }
@@ -341,7 +359,6 @@
       .brand { font-size: clamp(1.5rem, 6.9vw, 2.3rem); letter-spacing: -.045em; }
       .rule { margin-top: 40px; margin-bottom: 28px; }
       .tagline { font-size: clamp(1.06rem, 4.15vw, 1.23rem); line-height: 1.65; max-width: 340px; }
-      .corner { width: 17px; height: 17px; opacity: .28; }
       .eyebrow { font-size: .78rem; letter-spacing: .06em; }
       .sub { font-size: .95rem; max-width: 340px; }
       .how { padding: 64px 18px 56px; }
@@ -350,6 +367,10 @@
       .engine-text { text-align: center; margin-top: 16px; }
       .engine-text p { margin: 0 auto; max-width: 340px; }
       .part.link, .part.field { margin-top: 44px; }
+      .motto { font-size: .9rem; letter-spacing: .22em; padding-left: .22em; }
+      .foot-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .foot-group { justify-content: center; flex-wrap: wrap; gap: 10px 20px; }
+      .foot-id { order: 3; }
     }
     @media (max-width: 370px) {
       .brand { font-size: 1.5rem; }
@@ -368,10 +389,6 @@
 </head>
 <body>
   <main class="landing" aria-label="P-MATRIX landing page">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
     <div class="halo" aria-hidden="true"></div>
     <svg class="orbital" viewBox="0 0 1000 1000" role="presentation" aria-hidden="true">
       <defs>
@@ -400,6 +417,7 @@
       </svg>
       <p class="eyebrow">AI-native system for the Agentic Web</p>
       <h1 class="brand">P-MATRIX</h1>
+      <p class="motto">Gravity of Trust</p>
       <div class="rule" aria-hidden="true"></div>
       <p class="tagline">AI agents representing different people and organizations work together.</p>
       <p class="sub"><span class="line">You decide what your agent can do.</span> <span class="line">You can change or withdraw that authority.</span></p>
@@ -473,7 +491,16 @@
     </div>
   </section>
 
-  <footer class="site-footer">© P-MATRIX</footer>
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p class="foot-group foot-id"><span>© P-MATRIX</span><a href="mailto:architect@p-matrix.io">architect@p-matrix.io</a></p>
+      <nav class="foot-group" aria-label="P-MATRIX on social media (@pmatrix_io)">
+        <a href="https://x.com/pmatrix_io" aria-label="X (@pmatrix_io)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5Z"/></svg><span>X</span></a>
+        <a href="https://www.instagram.com/pmatrix_io/" aria-label="Instagram (@pmatrix_io)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.2" cy="6.8" r="1.1"/></svg><span>Instagram</span></a>
+        <a href="https://www.youtube.com/@pmatrix_io" aria-label="YouTube (@pmatrix_io)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="fill" d="M10 9.2v5.6l4.8-2.8L10 9.2Z"/></svg><span>YouTube</span></a>
+      </nav>
+    </div>
+  </footer>
 
 </body>
 </html>
